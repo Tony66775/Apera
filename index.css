@@ -1,0 +1,93 @@
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700;900&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root{
+  --ink:#C9A24B;
+  --deep:#16281A;
+  --leaf:#2E7D32;
+  --leaf-bright:#43A047;
+  --price:#D9B64A;
+  --sand:#0F1A0F;
+  --surface:#1E3320;
+  --muted:#C2B299;
+  --line:#2E7D32;
+  --safe-area-inset-top:env(safe-area-inset-top, 0px);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#0F1A0F;color:#C2B299;font-family:"Plus Jakarta Sans",system-ui,sans-serif;font-weight:500}
+p,li,span,div{font-weight:inherit}
+.font-serif{font-family:"Fraunces",Georgia,serif;font-weight:700;letter-spacing:-0.5px}
+h1,h2,h3{font-family:"Fraunces",Georgia,serif;font-weight:700;letter-spacing:-0.5px;color:#C9A24B}
+.eyebrow{letter-spacing:.18em;text-transform:uppercase;font-size:.72rem;font-weight:800;color:#C2B299;font-family:"Plus Jakarta Sans",system-ui,sans-serif}
+.btn-gold,.btn-outline{border-radius:999px;font-family:"Plus Jakarta Sans",system-ui,sans-serif;font-weight:700}
+.btn-gold:hover,.btn-outline:hover,.turf-btn:hover{filter:brightness(1.15)}
+.card{background:#1E3320;border:1px solid #2E7D32;border-radius:24px;overflow:hidden}
+input,select,textarea{color:#C2B299;background:#0F1A0F;border:1px solid #2E7D32;border-radius:16px;padding:.85rem .95rem;width:100%;outline:none;font-family:"Plus Jakarta Sans",system-ui,sans-serif;font-weight:500}
+input::placeholder,textarea::placeholder{color:#9A8E73;opacity:1}
+input:focus,select:focus,textarea:focus{border-color:#43A047}
+select option{background:#1E3320;color:#C2B299}
+label{font-size:.78rem;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:#C2B299;font-family:"Plus Jakarta Sans",system-ui,sans-serif}
+::selection{background:#2E7D32;color:#C9A24B}
+button{border-radius:999px;font-family:"Plus Jakarta Sans",system-ui,sans-serif;font-weight:700}
+a{border-radius:999px;font-family:"Plus Jakarta Sans",system-ui,sans-serif}
+article,figure{border-radius:24px;overflow:hidden}
+video,img{border-radius:20px}
+video{background:#000}
+form{border-radius:16px}
+#chat-lmv{border-radius:20px;overflow:hidden}
+header img{border-radius:12px}
+
+/* Cartes « gazon » : photo de gazon en fond (inline) + voile sombre pour la lisibilité */
+.turf-card{
+  background:#2E7D32 url("./assets/gazon.jpg") center/cover no-repeat;
+  border:none;
+  border-radius:32px;
+  color:#D9B64A;
+  cursor:pointer;
+  text-align:left;
+  width:100%;
+  text-shadow:0 2px 4px rgba(0,0,0,.9), 0 4px 12px rgba(0,0,0,.7);
+  box-shadow:0 12px 30px rgba(0,0,0,.45), inset 0 2px 0 rgba(201,162,75,.22), inset 0 -6px 14px rgba(0,0,0,.22);
+  transition:transform .18s ease, box-shadow .18s ease;
+}
+.turf-card:hover,
+.turf-card:focus-visible{
+  transform:scale(.98);
+  box-shadow:0 6px 16px rgba(0,0,0,.4), inset 0 2px 0 rgba(201,162,75,.18), inset 0 -4px 10px rgba(0,0,0,.25);
+}
+.turf-card:active{transform:scale(.96);box-shadow:0 3px 10px rgba(0,0,0,.45), inset 0 2px 8px rgba(0,0,0,.35)}
+.turf-card:focus-visible{outline:2px solid #C9A24B;outline-offset:3px}
+.turf-card .turf-price{font-family:"Plus Jakarta Sans",system-ui,sans-serif;font-weight:800;color:#D9B64A;text-shadow:0 2px 4px rgba(0,0,0,.95), 0 4px 14px rgba(0,0,0,.85), 0 0 2px rgba(0,0,0,.9)}
+
+/* Boutons flottants (chat + WhatsApp) : toujours au-dessus de la barre Appeler / Devis sur mobile */
+.float-bottom{bottom:calc(88px + max(.75rem, env(safe-area-inset-bottom)))}
+.chat-pos{bottom:calc(152px + max(.75rem, env(safe-area-inset-bottom)))}
+.bottom-spacer{height:calc(76px + max(.75rem, env(safe-area-inset-bottom)))}
+@media (min-width:640px){
+  .float-bottom{bottom:24px}
+  .chat-pos{bottom:88px}
+}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid #C9A24B;outline-offset:2px}
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  *{transition:none !important}
+}
+
+/* Tous les boutons cliquables : style gazon (photo de gazon + voile sombre pour garder le texte lisible) */
+.turf-btn,.btn-gold,.btn-outline{
+  background-color:#2E7D32;
+  background-image:linear-gradient(rgba(0,0,0,.28),rgba(0,0,0,.28)),url("./assets/gazon.jpg");
+  background-size:cover;
+  background-position:center;
+  background-repeat:no-repeat;
+  color:#FFF1C9;
+  border:1px solid rgba(201,162,75,.55);
+  text-shadow:0 1px 3px rgba(0,0,0,.95),0 2px 8px rgba(0,0,0,.7);
+  box-shadow:0 8px 20px rgba(0,0,0,.4), inset 0 2px 0 rgba(255,241,201,.22), inset 0 -4px 10px rgba(0,0,0,.25);
+  transition:transform .15s ease, filter .15s ease;
+}
+.turf-btn:active,.btn-gold:active,.btn-outline:active{transform:scale(.96)}
+.turf-btn svg{filter:drop-shadow(0 1px 2px rgba(0,0,0,.8))}
